@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#fafbfc" />
+
+    <title>Vivek Kumar Ray| Software Engineer</title>
+    <meta
+      name="description"
+      content="Vivek Kumar Ray — Software Engineer building reliable, scalable and user-focused software."
+    />
+
+    <script>
+      (() => {
+        try {
+          const storedTheme = localStorage.getItem("portfolio-theme");
+
+          const preference =
+            storedTheme === "light" || storedTheme === "dark"
+              ? storedTheme
+              : "system";
+
+          const systemPrefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+
+          const theme =
+            preference === "system"
+              ? systemPrefersDark
+                ? "dark"
+                : "light"
+              : preference;
+
+          document.documentElement.classList.toggle("dark", theme === "dark");
+
+          document.documentElement.style.colorScheme = theme;
+        } catch {
+          // Keep the default light theme if initialization fails.
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
