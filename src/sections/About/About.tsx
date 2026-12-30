@@ -1,9 +1,13 @@
-const engineeringInterests = [
-  "Product Engineering",
-  "Full Stack Development",
-  "Backend Systems",
-  "AI-powered Applications",
-  "System Design",
+const education = {
+  degree: "Bachelor of Computer Applications (BCA)",
+  institution: "D.S. College, Katihar, Bihar",
+  university: "Bhupendra Narayan Mandal University (BNMU)",
+  duration: "2012 – 2015",
+};
+
+const certifications = [
+  "Claude 101 — Anthropic",
+  "Claude Code 101 — Anthropic",
 ];
 
 export function About() {
@@ -33,48 +37,51 @@ export function About() {
 
         <div className="max-w-2xl space-y-5 text-base leading-7 text-muted sm:text-lg sm:leading-8 lg:col-span-7 lg:pt-11">
           <p>
-            I'm a Senior Software Engineer with 7+ years of experience building
-            web applications and enterprise software. My work involves
-            translating complex requirements into practical solutions,
-            developing scalable application architectures, and creating intuitive
-            experiences that solve real business problems.
+            I am a Senior Software Engineer with 10+ years of experience building
+            web applications and enterprise software. My core expertise is
+            frontend engineering, with 7+ years of frontend development
+            experience and 5+ years specializing in React.js.
           </p>
           <p>
-            I've worked across analytics platforms, workflow automation,
-            real-time systems, and data-driven applications, taking ownership of
-            features from understanding requirements through implementation and
-            delivery.
+            I have developed enterprise applications using React, JavaScript and
+            TypeScript, translating business requirements and design concepts
+            into maintainable software.
           </p>
           <p>
-            Beyond frontend engineering, I'm actively building end-to-end
-            applications involving backend services, Python, and AI integration.
-            I enjoy exploring how modern AI capabilities can be combined with
-            software engineering to create useful, intelligent products.
+            My experience includes data visualization, workflow automation,
+            real-time communication, API integrations and application
+            modernization across enterprise products.
           </p>
-          <p className="font-medium text-foreground">
-            My focus is on building software that is reliable, maintainable, and
-            genuinely valuable to its users.
+          <p>
+            I am expanding my engineering focus toward AI-powered products,
+            using Python, FastAPI and LLM integrations in practical applications.
           </p>
         </div>
       </div>
 
-      <div className="mt-12 border-t border-border pt-7 sm:mt-16 sm:pt-8 lg:ml-[41.6667%]">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
-          Engineering Interests
-        </h3>
-        <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-          {engineeringInterests.map((interest, index) => (
-            <li
-              key={interest}
-              className="flex items-start gap-3 border-b border-border pb-4 text-sm font-medium text-foreground sm:text-base"
-            >
-              <span className="pt-0.5 text-xs font-semibold tabular-nums text-accent">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span>{interest}</span>
-            </li>
-          ))}
-        </ul>
+      <div className="mt-12 grid gap-8 border-t border-border pt-7 sm:mt-16 sm:pt-8 sm:grid-cols-2 lg:ml-[41.6667%]">
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
+            Education
+          </h3>
+          <div className="mt-5 space-y-1 text-sm font-medium text-foreground sm:text-base">
+            <p>{education.degree}</p>
+            <p className="text-muted">{education.institution}</p>
+            <p className="text-muted">{education.university}</p>
+            <p className="text-muted">{education.duration}</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
+            Certifications
+          </h3>
+          <ul className="mt-5 space-y-2 text-sm font-medium text-foreground sm:text-base">
+            {certifications.map((certification) => (
+              <li key={certification}>{certification}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
