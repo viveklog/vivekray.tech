@@ -1,8 +1,8 @@
 import { MainLayout } from "./components/layout/MainLayout";
+import { About } from "./sections/About/About";
 import { Hero } from "./sections/Hero/Hero";
 
 const sections = [
-	{ id: "about", title: "About" },
 	{ id: "skills", title: "Skills" },
 	{ id: "experience", title: "Experience" },
 	{ id: "projects", title: "Projects" },
@@ -13,6 +13,7 @@ function App() {
 	return (
 		<MainLayout>
 			<Hero />
+			<About />
 
 			<div className="space-y-6 pt-12 sm:pt-16">
 				{sections.map((section) => (
