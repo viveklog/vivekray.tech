@@ -110,31 +110,33 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="scroll-mt-28 border-b border-border py-16 sm:py-20 lg:py-24"
+      className="relative scroll-mt-28 overflow-hidden border-b border-border py-16 sm:py-20 lg:py-24"
     >
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-20 -z-10 h-56 w-56 bg-[radial-gradient(circle,rgba(96,165,250,0.07)_0%,transparent_68%)] dark:bg-[radial-gradient(circle,rgba(96,165,250,0.10)_0%,transparent_68%)]"
+      />
+
+      <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10 xl:gap-16">
         <div className="lg:col-span-5">
-          <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-muted">
+          <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-muted sm:mb-6">
             <span
               aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-full bg-accent"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_10px_rgba(96,165,250,0.55)]"
             />
             TECHNICAL EXPERTISE
           </p>
-          <h2
-            id="skills-heading"
-            className="max-w-xl text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-foreground"
-          >
-            Tools and technologies for building complete products.
+          <h2 id="skills-heading" className="sr-only">
+            Technical Expertise
           </h2>
         </div>
 
-        <p className="max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8 lg:col-span-7 lg:pt-11">
+        <p className="max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8 lg:col-span-7">
           Technologies, frameworks and engineering practices used to design and build software products.
         </p>
       </div>
 
-      <div className="mt-12 grid border-t border-border sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
         {skillCategories.map((category, index) => {
           const Icon = category.icon;
 
@@ -143,32 +145,36 @@ export function Skills() {
               key={category.title}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: prefersReducedMotion ? 0 : 0.35,
-                delay: prefersReducedMotion ? 0 : index * 0.04,
+                duration: prefersReducedMotion ? 0 : 0.38,
+                delay: prefersReducedMotion ? 0 : index * 0.035,
               }}
-              className={`border-b border-border px-0 py-7 sm:px-6 lg:px-8 ${
-                index % 2 === 1 ? "sm:border-l" : ""
-              } ${index % 3 !== 0 ? "lg:border-l" : ""}`}
+              className="group flex min-h-56 flex-col rounded-xl border border-border/90 bg-surface/55 p-5 shadow-[0_16px_40px_-38px_rgba(37,99,235,0.72)] transition-[border-color,box-shadow] duration-200 hover:border-accent/25 hover:shadow-[0_20px_44px_-34px_rgba(37,99,235,0.82)] sm:p-6"
             >
-              <div className="flex items-center gap-3">
-                <Icon
-                  aria-hidden="true"
-                  size={18}
-                  strokeWidth={1.75}
-                  className="shrink-0 text-accent"
-                />
-                <h3 className="text-sm font-semibold text-foreground">
+              <div className="flex items-center gap-3 border-b border-border/80 pb-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/15 bg-accent/5 text-accent">
+                  <Icon
+                    aria-hidden="true"
+                    size={18}
+                    strokeWidth={1.75}
+                    className="shrink-0"
+                  />
+                </span>
+                <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
                   {category.title}
                 </h3>
               </div>
 
-              <ul className="mt-5 space-y-2.5" aria-label={category.title}>
+              <ul
+                className="mt-5 flex flex-wrap content-start gap-2"
+                aria-label={category.title}
+              >
                 {category.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="text-sm leading-6 text-muted sm:text-base"
+                    className="rounded-md border border-border/80 bg-background/50 px-2.5 py-1.5 text-xs font-medium leading-4 text-muted transition-[border-color,color,background-color] duration-200 group-hover:border-accent/15 group-hover:text-foreground"
                   >
                     {skill}
                   </li>

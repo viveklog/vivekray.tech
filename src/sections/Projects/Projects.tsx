@@ -60,34 +60,56 @@ export function Projects() {
     getServerReducedMotionSnapshot,
   );
 
+  const reveal = prefersReducedMotion ? false : { opacity: 0, y: 12 };
+  const visible = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-28 border-b border-border py-16 sm:py-20 lg:py-24"
+      className="relative scroll-mt-28 overflow-hidden border-b border-border py-16 sm:py-20 lg:py-24"
     >
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-16">
-        <div className="lg:col-span-5">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-24 -z-10 h-56 w-56 bg-[radial-gradient(circle,rgba(96,165,250,0.07)_0%,transparent_68%)] dark:bg-[radial-gradient(circle,rgba(96,165,250,0.10)_0%,transparent_68%)]"
+      />
+
+      <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+        <motion.div
+          initial={reveal}
+          whileInView={visible}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
+          className="lg:col-span-5"
+        >
           <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-muted">
             <span
               aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-full bg-accent"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_10px_rgba(96,165,250,0.55)]"
             />
             SELECTED PROJECTS
           </p>
           <h2
             id="projects-heading"
-            className="max-w-xl text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-foreground"
+            className="max-w-xl text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-foreground"
           >
             Independent engineering projects.
           </h2>
-        </div>
+        </motion.div>
 
-        <p className="max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8 lg:col-span-7 lg:pt-11">
-          A collection of applications and engineering solutions developed to
-          explore modern software architecture, integrations and AI-powered
-          experiences.
-        </p>
+        <motion.p
+          initial={reveal}
+          whileInView={visible}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.45,
+            delay: prefersReducedMotion ? 0 : 0.08,
+          }}
+          className="max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8 lg:col-span-7"
+        >
+          An independent project demonstrating full-stack development,
+          real-time communication and AI-powered product integration.
+        </motion.p>
       </div>
 
       <div className="mt-12 lg:mt-16">
@@ -96,32 +118,37 @@ export function Projects() {
             key={project.title}
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.35,
+              duration: prefersReducedMotion ? 0 : 0.45,
               delay: prefersReducedMotion ? 0 : index * 0.05,
             }}
-            className="grid gap-8 border-t border-border py-8 sm:py-10 lg:grid-cols-12 lg:gap-10"
+            className="grid overflow-hidden rounded-xl border border-border/90 bg-surface/55 shadow-[0_20px_50px_-38px_rgba(37,99,235,0.72)] transition-[border-color,box-shadow] duration-200 hover:border-accent/25 hover:shadow-[0_24px_54px_-34px_rgba(37,99,235,0.82)] lg:grid-cols-12"
           >
             <div
               aria-hidden="true"
-              className="flex min-h-52 items-center justify-center border border-border bg-surface lg:col-span-5 lg:min-h-80"
+              className="relative flex min-h-56 items-center justify-center border-b border-border/80 bg-background/35 px-6 lg:col-span-5 lg:min-h-[32rem] lg:border-b-0 lg:border-r"
             >
-              <div className="text-center">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.09)_0%,transparent_55%)] dark:bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.12)_0%,transparent_58%)]"
+              />
+              <div className="relative text-center">
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
                   AI / Chat
                 </p>
-                <p className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                <p className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
                   AI-Coach
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="p-5 sm:p-7 lg:col-span-7 lg:p-8 xl:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                 {project.category}
               </p>
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.035em] text-foreground sm:text-4xl">
                 {project.title}
               </h3>
               <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
@@ -132,11 +159,11 @@ export function Projects() {
                 <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                   My Contributions
                 </h4>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {project.contributions.map((contribution) => (
                     <li
                       key={contribution}
-                      className="border-l border-border pl-4 text-sm leading-6 text-muted sm:text-base"
+                      className="border-l border-accent/30 pl-4 text-sm leading-6 text-muted"
                     >
                       {contribution}
                     </li>
@@ -151,7 +178,7 @@ export function Projects() {
                 {project.technologies.map((technology) => (
                   <li
                     key={technology}
-                    className="border border-border px-3 py-1.5 text-xs font-medium text-foreground"
+                    className="rounded-md border border-border/80 bg-background/50 px-2.5 py-1.5 text-xs font-medium text-muted"
                   >
                     {technology}
                   </li>
@@ -163,9 +190,9 @@ export function Projects() {
                   <a
                     href={project.liveUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="Open the AI-Coach-Chat live demo in a new tab"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-14px_var(--accent)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_10px_22px_-12px_var(--accent)] active:translate-y-0"
                   >
                     Live Demo
                     <ExternalLink aria-hidden="true" size={16} />
@@ -175,11 +202,12 @@ export function Projects() {
                   <a
                     href={project.sourceUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="View the AI-Coach-Chat source code on GitHub in a new tab"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-surface/80 px-5 py-3 text-sm font-semibold text-foreground transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/70 hover:bg-surface active:translate-y-0"
                   >
                     Source Code
+                    <ExternalLink aria-hidden="true" size={16} />
                   </a>
                 ) : null}
               </div>
@@ -187,15 +215,21 @@ export function Projects() {
           </motion.article>
         ))}
 
-        <div className="border-t border-border py-8 sm:py-10">
+        <motion.div
+          initial={reveal}
+          whileInView={visible}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.4, delay: prefersReducedMotion ? 0 : 0.08 }}
+          className="mt-6 border-t border-border pt-6 sm:mt-8"
+        >
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
             More projects coming soon
           </p>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
             I'm working on additional engineering projects. New project details
             will be added here.
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
