@@ -42,6 +42,93 @@ function getServerReducedMotionSnapshot() {
 	return true;
 }
 
+function ConnectionGraphic({ prefersReducedMotion }: { prefersReducedMotion: boolean }) {
+	const nodes = [
+		{ x: 42, y: 42, ring: true },
+		{ x: 120, y: 22, ring: false },
+		{ x: 198, y: 42, ring: true },
+		{ x: 214, y: 112, ring: false },
+		{ x: 120, y: 158, ring: true },
+		{ x: 26, y: 112, ring: false },
+	];
+
+	return (
+		<motion.div
+			aria-hidden="true"
+			initial={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
+			whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+			viewport={{ once: true, amount: 0.6 }}
+			transition={{ duration: prefersReducedMotion ? 0 : 0.5, delay: prefersReducedMotion ? 0 : 0.08 }}
+			className="mb-5 h-32 w-full max-w-[13.5rem] sm:h-36 sm:max-w-[15.5rem] lg:h-40 lg:max-w-[17rem]"
+		>
+			<svg
+				viewBox="0 0 240 180"
+				fill="none"
+				className="h-full w-full text-border"
+			>
+				{nodes.map(({ x, y }, index) => (
+					<path
+						key={`line-${index}`}
+						d={`M120 90 L${x} ${y}`}
+						stroke={index % 2 === 0 ? "var(--accent)" : "#8b5cf6"}
+						strokeWidth="1"
+						strokeOpacity={index % 2 === 0 ? "0.42" : "0.28"}
+						strokeLinecap="round"
+					/>
+				))}
+
+				<circle cx="120" cy="90" r="34" fill="var(--accent)" fillOpacity="0.045" stroke="var(--accent)" strokeOpacity="0.16" />
+				<circle cx="120" cy="90" r="25" fill="var(--surface)" stroke="var(--accent)" strokeOpacity="0.48" strokeWidth="1.25" />
+				<circle cx="120" cy="90" r="11" fill="var(--accent)" fillOpacity="0.10" stroke="var(--accent)" strokeOpacity="0.72" />
+				<circle cx="120" cy="90" r="3.5" fill="var(--accent)" fillOpacity="0.9" />
+
+				{nodes.map(({ x, y, ring }, index) => (
+					<motion.g
+						key={`node-${index}`}
+						animate={prefersReducedMotion ? undefined : { opacity: [0.72, 1, 0.72] }}
+						transition={{
+							duration: prefersReducedMotion ? 0 : 5.2,
+							delay: prefersReducedMotion ? 0 : index * 0.42,
+							repeat: prefersReducedMotion ? 0 : Infinity,
+							ease: "easeInOut",
+						}}
+					>
+						{ring && (
+							<circle cx={x} cy={y} r="23" fill="none" stroke="var(--accent)" strokeOpacity="0.18" strokeDasharray="2 5" />
+						)}
+						<circle cx={x} cy={y} r="13" fill="var(--surface)" stroke={index % 3 === 0 ? "var(--accent)" : "#8b5cf6"} strokeOpacity="0.58" strokeWidth="1.25" />
+						<circle cx={x} cy={y} r="4.5" fill="var(--accent)" fillOpacity="0.12" stroke="var(--accent)" strokeOpacity="0.82" />
+						<path
+							d={`M${x - 4.5} ${y + 4} C${x - 4.5} ${y - 1} ${x - 2.5} ${y - 4} ${x} ${y - 4} C${x + 2.5} ${y - 4} ${x + 4.5} ${y - 1} ${x + 4.5} ${y + 4} C${x + 2} ${y + 6} ${x - 2} ${y + 6} ${x - 4.5} ${y + 4}Z`}
+							fill={index % 3 === 0 ? "var(--accent)" : "#8b5cf6"}
+							fillOpacity="0.72"
+						/>
+					</motion.g>
+				))}
+
+				<motion.circle
+					r="2"
+					fill="var(--accent)"
+					animate={
+						prefersReducedMotion
+							? { cx: 42, cy: 42 }
+							: {
+									cx: [42, 120, 198, 214, 120, 26, 42],
+									cy: [42, 22, 42, 112, 158, 112, 42],
+								}
+					}
+					transition={{
+						duration: prefersReducedMotion ? 0 : 8,
+						repeat: prefersReducedMotion ? 0 : Infinity,
+						ease: "easeInOut",
+					}}
+					style={{ filter: "drop-shadow(0 0 3px var(--accent))" }}
+				/>
+			</svg>
+		</motion.div>
+	);
+}
+
 export function Contact() {
 	const prefersReducedMotion = useSyncExternalStore(
 		subscribeToReducedMotion,
@@ -72,13 +159,16 @@ export function Contact() {
 						transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
 						className="lg:col-span-5"
 					>
-						<p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-muted">
+						<p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-muted sm:mb-5">
 							<span
 								aria-hidden="true"
 								className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_10px_rgba(96,165,250,0.55)]"
 							/>
 							CONTACT
 						</p>
+
+						<ConnectionGraphic prefersReducedMotion={prefersReducedMotion} />
+
 						<h2
 							id="contact-heading"
 							className="max-w-xl text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-foreground"
